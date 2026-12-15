@@ -26,7 +26,7 @@ Mode: **automatic**. The owner approved publishing without review. Posts go stra
 - Do NOT say the Romanesco itself plays in the screensaver or Web Player. Do not name a month in posts (say "Fractal of the month").
 
 ## Networks in use
-Instagram (square image, Creator account, automatic publishing, metadata.instagram.type "post"), Threads (square image), Pinterest (pin image, board "Fractal art"). These fill the Buffer Free plan's 3 channels; LinkedIn is not used. Other rows in the table below are kept for later.
+Instagram (square image, Creator account, automatic publishing, metadata.instagram.type "post"), Threads (square image), Pinterest (pin image, board "Fractalscreen.com", boardServiceId 270075377593397832). These fill the Buffer Free plan's 3 channels; LinkedIn is not used. Other rows in the table below are kept for later.
 
 ## Angles (rotate; never use the same angle two runs in a row)
 Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]) mod 6.
@@ -46,7 +46,7 @@ Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]
 | Instagram | square | hook line, 2-4 sentences, then 6-10 hashtags (#fractal #romanesco #fibonacci #goldenratio #mathart #generativeart #sacredgeometry #naturalpatterns) | say "Link in bio" (links aren't clickable) |
 | Facebook | square | 2-4 sentences, friendly | UTM link in text |
 | LinkedIn | wide | 3-5 short lines, angle toward focus / calm workspace / maths in nature, 2-3 hashtags | UTM link in text |
-| Pinterest | pin | title up to 100 chars; description 2-3 sentences with keywords (fractal art, romanesco, fibonacci spiral, golden angle, screensaver) | UTM link as the pin's destination link, board "Fractal art" (create if missing) |
+| Pinterest | pin | title up to 100 chars; description 2-3 sentences with keywords (fractal art, romanesco, fibonacci spiral, golden angle, screensaver) | UTM link as the pin's destination link, board "Fractalscreen.com" |
 
 Every caption should be different wording from earlier posts; one clear call to action ("See it built live", "Try the free fractal screensaver").
 
