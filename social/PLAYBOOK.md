@@ -26,7 +26,7 @@ Mode: **automatic**. The owner approved publishing without review. Posts go stra
 - Do NOT say the Romanesco itself plays in the screensaver or Web Player. Do not name a month in posts (say "Fractal of the month").
 
 ## Networks in use
-LinkedIn (wide image), Threads (square image), Pinterest (pin image). These fill the Buffer Free plan's 3 channels; other rows in the table below are kept for later.
+Instagram (square image, Creator account, automatic publishing, metadata.instagram.type "post"), Threads (square image), Pinterest (pin image, board "Fractal art"). These fill the Buffer Free plan's 3 channels; LinkedIn is not used. Other rows in the table below are kept for later.
 
 ## Angles (rotate; never use the same angle two runs in a row)
 Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]) mod 6.
