@@ -36,6 +36,8 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 details[open] .fs-plus{transform:rotate(45deg)}
 @media (max-width:720px){.fs-navlinks{display:none !important}}
+@media (prefers-reduced-motion:reduce){.fs-rom{transition:none !important}}
+@media (max-width:860px){.fs-rom-grid{grid-template-columns:1fr !important;gap:32px !important}}
 .fs-hero-copy h1,.fs-hero-copy p{text-shadow:0 1px 14px rgba(16,18,51,0.85)}
 @media (max-width:900px){
 .fs-hero{min-height:0 !important}
@@ -125,6 +127,28 @@ details[open] .fs-plus{transform:rotate(45deg)}
 </figcaption>
 </figure>
 
+</div>
+</section>
+
+<section id="fractal-of-the-month" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 0; box-sizing: border-box">
+<div class="fs-rom-grid" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 24px; padding: 20px; box-sizing: border-box; background: radial-gradient(60% 55% at 50% 60%, rgba(170, 230, 90, 0.16), rgba(20, 22, 64, 0) 72%), #141640">
+<canvas class="fs-rom" id="fs-romanesco" width="1400" height="1100" role="img" aria-label="Romanesco fractal: a green cone made of smaller pointed cones, each made of smaller cones again, arranged in spirals" style="display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.9s ease"></canvas>
+</div>
+<figcaption style="color: #B5B3D6; font-size: 15px">Calculated live in your browser as you scroll here: 15,743 buds, four levels deep.</figcaption>
+</figure>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Syne', 'Instrument Sans', sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 46px); line-height: 1.1">Fractal of the month</h2>
+<p style="margin: 0; font-family: 'Syne', 'Instrument Sans', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #FFC27A">November 2026: Romanesco</p>
+<p style="margin: 0; color: #CFCDEA; max-width: 52ch">Romanesco is a vegetable that grows as a fractal. Its head is a cone covered in smaller cones, and each of those is covered in smaller cones again, all wound in spirals.</p>
+<p style="margin: 0; color: #CFCDEA; max-width: 52ch">Every new bud sits 137.5° around from the one before. This golden angle packs the buds as tightly as possible, and it’s why the spirals you can count come in Fibonacci numbers.</p>
+<dl style="display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid rgba(241, 238, 255, 0.16)">
+<dt style="color: #B5B3D6">Levels</dt><dd style="margin: 0">Four: one head, 34 buds, 714 buds and 14,994 buds</dd>
+<dt style="color: #B5B3D6">Spiral angle</dt><dd style="margin: 0">137.5°, the golden angle</dd>
+<dt style="color: #B5B3D6">Buds per bud</dt><dd style="margin: 0">34, then 21, then 21: all Fibonacci numbers</dd>
+</dl>
+</div>
 </div>
 </section>
 
@@ -420,12 +444,14 @@ class Component extends DCLogic {
   ensure(){
     this.startHero();
     this.drawTiles();
+    this.drawRomanesco();
   }
   componentWillUnmount(){
     this.mounted = false;
     clearTimeout(this.t1); clearTimeout(this.t2);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.ro) this.ro.disconnect();
+    if (this.romIO) this.romIO.disconnect();
   }
   pal(t, d){
     var r = [];
@@ -533,6 +559,119 @@ class Component extends DCLogic {
     host.addEventListener('mouseenter', start);
     host.addEventListener('mouseleave', stop);
     host.addEventListener('touchstart', function(){ if (st.raf) stop(); else start(); }, { passive: true });
+  }
+  // Fractal of the month (November 2026): Romanesco, computed when it scrolls into view
+  drawRomanesco(){
+    var self = this, cv = this.romEl;
+    if (!cv || !cv.isConnected || cv.getAttribute('data-fs-drawn') === '1') return;
+    function go(){
+      if (cv.getAttribute('data-fs-drawn') === '1') return;
+      cv.setAttribute('data-fs-drawn', '1');
+      setTimeout(function(){
+        var ctx = cv.getContext('2d'); if (!ctx) return;
+        var r = self.romanescoImage(cv.width, cv.height), img = ctx.createImageData(cv.width, cv.height);
+        img.data.set(r.rgba); ctx.putImageData(img, 0, 0);
+        cv.style.opacity = '1';
+      }, 30);
+    }
+    if (typeof IntersectionObserver === 'undefined') { go(); return; }
+    if (this.romIO) return;
+    this.romIO = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { self.romIO.disconnect(); self.romIO = null; go(); return; }
+    }, { rootMargin: '400px 0px' });
+    this.romIO.observe(cv);
+  }
+  // A cone covered, along a golden-angle spiral, by smaller cones, covered by smaller cones again.
+  // The buds are drawn as stacks of shaded spheres into a depth buffer, seen from the side and a little above.
+  romanescoImage(W, Hh, opt){
+  opt = opt || {};
+  const N = opt.levels || [34, 21, 21];
+  const GA = Math.PI * (3 - Math.sqrt(5));
+  const elev = (opt.elevation || 22) * Math.PI / 180, ce = Math.cos(elev), se = Math.sin(elev);
+  const depth = new Float32Array(W * Hh).fill(-1e9), nx = new Float32Array(W * Hh), ny = new Float32Array(W * Hh), nz = new Float32Array(W * Hh);
+  const mx = new Float32Array(W * Hh), my = new Float32Array(W * Hh), mz = new Float32Array(W * Hh);
+  const lev = new Uint8Array(W * Hh);
+  const scale = opt.scale || W * 0.37, ox = W / 2, oy = Hh * (opt.baseY || 0.655);
+  let buds = 0, spheres = 0;
+  // camera: orthographic, looking from the front (-y) and above
+  function project(p) { return [ox + p[0] * scale, oy - (p[2] * ce + p[1] * se) * scale, (-p[1] * ce + p[2] * se) * scale]; }
+  function viewDir(v) { return [v[0], v[2] * ce + v[1] * se, -v[1] * ce + v[2] * se]; }   // world -> screen axes (x right, y up, z toward camera)
+  function sphere(p, r, level, macro) {
+    const [sx, sy, sz] = project(p), rp = r * scale; spheres++;
+    const m = macro ? viewDir(macro) : null;
+    if (rp < 0.35) return;
+    const x0 = Math.max(0, Math.floor(sx - rp)), x1 = Math.min(W - 1, Math.ceil(sx + rp));
+    const y0 = Math.max(0, Math.floor(sy - rp)), y1 = Math.min(Hh - 1, Math.ceil(sy + rp));
+    const r2 = rp * rp;
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+      const dx = i + 0.5 - sx, dy = j + 0.5 - sy, d2 = dx * dx + dy * dy; if (d2 > r2) continue;
+      const dz = Math.sqrt(r2 - d2), z = sz + dz, o = j * W + i;
+      if (z > depth[o]) { depth[o] = z; nx[o] = dx / rp; ny[o] = -dy / rp; nz[o] = dz / rp; lev[o] = level;
+        if (m) { mx[o] = m[0]; my[o] = m[1]; mz[o] = m[2]; } else { mx[o] = nx[o]; my[o] = ny[o]; mz[o] = nz[o]; } }
+    }
+  }
+  const norm = v => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const add = (a, b, s) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+  // A cone: base centre c, axis u (unit), height h, base radius b. Level L of the recursion.
+  function cone(c, u, h, b, L, twist) {
+    buds++;
+    const apex = add(c, u, h);
+    // the body, so gaps between buds show the shaded cone underneath
+    const leaf = L >= N.length, steps = leaf ? 7 : 5;
+    for (let s = 0; s < steps; s++) { const t = (s + 0.5) / steps; sphere(add(apex, u, -h * t), b * t * (leaf ? 0.9 : 0.55), L, leaf ? null : u); }
+    if (leaf) return;   // the smallest buds are small smooth cones
+    let e1 = norm(cross(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(u, e1);
+    const M = N[L], slant = Math.hypot(h, b), k = 0.62;
+    for (let n = 0; n < M; n++) {
+      const t = Math.pow((n + 0.6) / M, k), t2 = Math.pow((n + 1.6) / M, k);
+      const phi = n * GA + twist;
+      const rad = add([e1[0] * Math.cos(phi), e1[1] * Math.cos(phi), e1[2] * Math.cos(phi)], e2, Math.sin(phi));
+      const p = add(add(apex, u, -h * t), rad, b * t);                       // point on this cone's surface
+      const band = Math.PI * slant * b * (t2 * t2 - t * t);                   // surface area this bud owns
+      const r = Math.sqrt(band / Math.PI) * (opt.pack || 1.05);
+      const normal = norm(add([rad[0] * h, rad[1] * h, rad[2] * h], u, b));   // outward surface normal
+      const cu = norm(add([normal[0] * 0.6, normal[1] * 0.6, normal[2] * 0.6], u, 0.8)); // buds point out and up
+      cone(add(p, cu, -r * 0.25), cu, r * (opt.pointy || 1.9), r, L + 1, twist + n * 0.7);
+    }
+  }
+  cone([0, 0, 0], [0, 0, 1], opt.height || 1.15, 1.0, 0, 0);
+
+  // shading pass: lit from the upper left, with crevices darkened (screen-space ambient occlusion)
+  const D = new Float32Array(W * Hh);
+  for (let o = 0; o < W * Hh; o++) D[o] = depth[o] < -1e8 ? 0 : depth[o];
+  const boxBlur = this.romBlur; const blur = boxBlur(D, W, Hh, Math.max(2, Math.round(W / 200))), blurM = boxBlur(D, W, Hh, Math.max(3, Math.round(W / 90))), blur2 = boxBlur(D, W, Hh, Math.max(4, Math.round(W / 40)));
+  const out = new Uint8ClampedArray(W * Hh * 4);
+  const lx = -0.5, ly = 0.55, lz = 0.67, ln = Math.hypot(lx, ly, lz);
+  const dark = [14, 34, 8], mid = [104, 152, 34], high = [222, 240, 128];
+  let zmin = 1e9, zmax = -1e9;
+  for (let o = 0; o < W * Hh; o++) if (depth[o] > -1e8) { zmin = Math.min(zmin, depth[o]); zmax = Math.max(zmax, depth[o]); }
+  for (let o = 0; o < W * Hh; o++) {
+    if (depth[o] < -1e8) continue;
+    let qx = nx[o] * 0.7 + mx[o] * 0.3, qy = ny[o] * 0.7 + my[o] * 0.3, qz = nz[o] * 0.7 + mz[o] * 0.3; const ql = Math.hypot(qx, qy, qz) || 1; qx /= ql; qy /= ql; qz /= ql;
+    const diff = Math.max(0, (qx * lx + qy * ly + qz * lz) / ln);
+    const hz = [lx / ln, ly / ln, lz / ln + 1], hl = Math.hypot(hz[0], hz[1], hz[2]);
+    const spec = Math.pow(Math.max(0, (nx[o] * hz[0] + ny[o] * hz[1] + nz[o] * hz[2]) / hl), 30) * 0.25;
+    const ao = Math.min(1, Math.max(0.35, 0.75 + (depth[o] - blur[o]) / (W / 150)))
+      * Math.min(1, Math.max(0.25, 0.75 + (depth[o] - blurM[o]) / (W / 60)))
+      * Math.min(1, Math.max(0.2, 0.75 + (depth[o] - blur2[o]) / (W / 28)));
+    const front = 0.75 + 0.25 * (depth[o] - zmin) / (zmax - zmin + 1e-6);
+    const v = (0.12 + 0.88 * diff) * (0.25 + 0.75 * ao) * front + spec * ao;
+    const c = v < 0.5 ? mix(dark, mid, v / 0.5) : mix(mid, high, (v - 0.5) / 0.5);
+    out[o * 4] = c[0]; out[o * 4 + 1] = c[1]; out[o * 4 + 2] = c[2]; out[o * 4 + 3] = 255;
+  }
+  return { rgba: out, buds: buds, spheres: spheres, levels: N };
+  function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  }
+  romBlur(src, W, H, r){
+  const a = Float32Array.from(src), b = new Float32Array(W * H);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let j = 0; j < H; j++) { let acc = 0; const row = j * W;
+      for (let i = -r; i < W; i++) { if (i + r < W) acc += a[row + i + r]; if (i - r - 1 >= 0) acc -= a[row + i - r - 1]; if (i >= 0) b[row + i] = acc / (2 * r + 1); } }
+    for (let i = 0; i < W; i++) { let acc = 0;
+      for (let j = -r; j < H; j++) { if (j + r < H) acc += b[(j + r) * W + i]; if (j - r - 1 >= 0) acc -= b[(j - r - 1) * W + i]; if (j >= 0) a[j * W + i] = acc / (2 * r + 1); } }
+  }
+  return a;
   }
   // One shared WebGL canvas draws the animated thumbnails (same maths as renderTile)
   tileGL(){
@@ -665,6 +804,7 @@ class Component extends DCLogic {
 
 var fsPage=new Component({});
 fsPage.hero=document.getElementById('hero');
+fsPage.romEl=document.getElementById('fs-romanesco');
 fsPage.tileEls=Array.prototype.slice.call(document.querySelectorAll('.fs-tile'));
 fsPage.mounted=true;
 fsPage.componentDidMount();
