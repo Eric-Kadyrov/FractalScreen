@@ -1,5 +1,6 @@
 #include <windows.h>
 1 ICON "fractalscreen.ico"
+101 RCDATA "music.mp3"
 STRINGTABLE
 BEGIN
   1 "FRACTALSCREEN"

@@ -1,6 +1,6 @@
 # FRACTALSCREEN
 
-Colorful, endlessly moving fractal screensavers with calm, generated focus music.
+Colorful, endlessly moving fractal screensavers with calm focus music on a seamless loop.
 Live at **https://fractalscreen.com**.
 
 ## What's in this repository
@@ -22,14 +22,14 @@ Live at **https://fractalscreen.com**.
 - `api/`: license server in PHP (`verify.php`, `license.php`): checks Stripe subscriptions. Copy `config.example.php` to `config.php` on the server and add the Stripe key; `config.php` is never committed.
 - `site.js`: Stripe Payment Links and customer portal link
 - `consent.js`: cookie banner; Google Analytics runs only after visitors accept
-- Cosmic focus music for the Web Player is built into `app.html` and `app-premium.html` (generated live in the browser)
+- `fractalscreen-music.mp3`: the background music track (cleaned, seamless loop). `app.html` and `app-premium.html` loop it endlessly while the fractals play; `sw.js` caches it for offline use
 - `sw.js`, `manifest-*.webmanifest`: let visitors install the Web Player as an app
 - `README.txt`: step-by-step launch guide (Hostinger, Stripe, testing)
 
 ### `windows/`
 
 - `fractalscreen.c`: the screensaver (OpenGL fractals, settings window, free trial timer, Premium license check)
-- `music.h`: cosmic focus music synthesizer (pads, sub drone, FM stars, solar wind, pulse, reverb, echo), played through waveOut
+- `music.h`: plays the built-in music track (`music.mp3`, embedded via `res.rc`) on a seamless endless loop through waveOut; decoded with `minimp3.h` (public domain)
 - `installer.nsi`: NSIS installer: sets the screensaver, adds desktop and Start menu icons
 - `res.rc`, `fractalscreen.ico`: icon and version info
 - `BUILD.txt`: how to build the `.scr` files and installers (MinGW-w64 + NSIS)

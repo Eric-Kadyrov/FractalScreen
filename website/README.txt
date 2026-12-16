@@ -13,6 +13,7 @@ WHAT'S IN THIS FOLDER
   site.js                 Stripe checkout links and "Manage subscription" link  <-- you edit this
   consent.js              Cookie banner (Google Analytics only after "Accept")
   sw.js, manifest-*.webmanifest   Install the Web Player as an app / offline use
+  fractalscreen-music.mp3 Background music: loops endlessly while the fractals play
   .htaccess, robots.txt, sitemap.xml
 
 1. UPLOAD
@@ -83,7 +84,7 @@ WHAT THE WINDOWS INSTALLER DOES
      It opens the FRACTALSCREEN window: choose fractal, colors, speed, press Play now.
    - Adds "Play FRACTALSCREEN now" and "Uninstall FRACTALSCREEN" to the Start menu
    - Premium: asks for the license key (filled in automatically from the download page)
-   - Plays cosmic focus music in full screen (not in the small preview). Volume follows
+   - Plays the background music on an endless loop in full screen (not in the small preview). Volume follows
      Windows; it can be switched off in FRACTALSCREEN settings.
    Installing Premium over Free simply upgrades it.
 

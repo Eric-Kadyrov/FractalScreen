@@ -18,6 +18,8 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType audio/mpeg "access plus 7 days"
 </IfModule>
 
 AddType application/manifest+json .webmanifest
+AddType audio/mpeg .mp3

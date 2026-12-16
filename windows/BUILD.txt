@@ -1,4 +1,5 @@
 Build the Windows screensaver and installers (on Linux with mingw-w64 and NSIS):
+(music.mp3 must sit next to res.rc: it is built into the .scr. It is the same file as website/fractalscreen-music.mp3.)
 
   x86_64-w64-mingw32-windres res.rc -O coff -o res.o
   mkdir -p Free Premium
