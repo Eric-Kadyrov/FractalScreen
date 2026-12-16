@@ -134,19 +134,21 @@ details[open] .fs-plus{transform:rotate(45deg)}
 <div class="fs-rom-grid" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="border-radius: 24px; padding: 20px; box-sizing: border-box; background: radial-gradient(60% 55% at 50% 60%, rgba(170, 230, 90, 0.16), rgba(20, 22, 64, 0) 72%), #141640">
-<canvas class="fs-rom" id="fs-romanesco" width="1400" height="1100" role="img" aria-label="Romanesco fractal: a green cone made of smaller pointed cones, each made of smaller cones again, arranged in spirals" style="display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.9s ease"></canvas>
+<canvas class="fs-rom" id="fs-romanesco" width="1400" height="1100" role="img" aria-label="Romanesco Genesis: a green Romanesco fractal growing live. New pointed cones are born along golden-angle spirals, each splits into smaller cones, and the view zooms endlessly into one bud after another" style="display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.9s ease"></canvas>
 </div>
-<figcaption style="color: #B5B3D6; font-size: 15px">Calculated live in your browser as you scroll here: 15,743 buds, four levels deep.</figcaption>
+<figcaption style="color: #B5B3D6; font-size: 15px"><strong style="color: #F1EEFF; font-weight: 600">Romanesco Genesis</strong>, grown live in your browser: it starts with one cone and grows to 15,743 buds, four levels deep, then zooms into one bud after another, forever.</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: 'Syne', 'Instrument Sans', sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 46px); line-height: 1.1">Fractal of the month</h2>
 <p style="margin: 0; font-family: 'Syne', 'Instrument Sans', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #FFC27A">November 2026: Romanesco</p>
 <p style="margin: 0; color: #CFCDEA; max-width: 52ch">Romanesco is a vegetable that grows as a fractal. Its head is a cone covered in smaller cones, and each of those is covered in smaller cones again, all wound in spirals.</p>
 <p style="margin: 0; color: #CFCDEA; max-width: 52ch">Every new bud sits 137.5° around from the one before. This golden angle packs the buds as tightly as possible, and it’s why the spirals you can count come in Fibonacci numbers.</p>
+<p style="margin: 0; color: #CFCDEA; max-width: 52ch">Watch the buds being born one by one along the spiral, each one sprouting its own spiral of smaller buds. Then the view dives into a single bud, which turns out to be a whole Romanesco again, and keeps going.</p>
 <dl style="display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid rgba(241, 238, 255, 0.16)">
 <dt style="color: #B5B3D6">Levels</dt><dd style="margin: 0">Four: one head, 34 buds, 714 buds and 14,994 buds</dd>
 <dt style="color: #B5B3D6">Spiral angle</dt><dd style="margin: 0">137.5°, the golden angle</dd>
 <dt style="color: #B5B3D6">Buds per bud</dt><dd style="margin: 0">34, then 21, then 21: all Fibonacci numbers</dd>
+<dt style="color: #B5B3D6">Zoom</dt><dd style="margin: 0">Endless: every bud is an exact smaller copy of the head</dd>
 </dl>
 </div>
 </div>
@@ -421,6 +423,7 @@ details[open] .fs-plus{transform:rotate(45deg)}
 </footer>
 
 </div>
+<script src="romanesco-genesis.js"></script>
 <script>class DCLogic{constructor(p){this.props=p||{};}}
 
 class Component extends DCLogic {
@@ -567,6 +570,8 @@ class Component extends DCLogic {
     function go(){
       if (cv.getAttribute('data-fs-drawn') === '1') return;
       cv.setAttribute('data-fs-drawn', '1');
+      // Romanesco Genesis (romanesco-genesis.js): grown and zoomed live with WebGL; the still image below is the fallback
+      if (window.FSRomanescoGenesis && window.FSRomanescoGenesis(cv)) { cv.style.opacity = '1'; return; }
       setTimeout(function(){
         var ctx = cv.getContext('2d'); if (!ctx) return;
         var r = self.romanescoImage(cv.width, cv.height), img = ctx.createImageData(cv.width, cv.height);
