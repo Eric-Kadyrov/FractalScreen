@@ -28,6 +28,9 @@ Mode: **automatic**. The owner approved publishing without review. Posts go stra
 ## Networks in use
 Instagram (square image, Creator account, automatic publishing, metadata.instagram.type "post"), Threads (square image), Pinterest (pin image, board "Fractalscreen.com", boardServiceId 270075377593397832). These fill the Buffer Free plan's 3 channels; LinkedIn is not used. Other rows in the table below are kept for later.
 
+### Pinterest cadence: at most ONE pin per week
+Pinterest holds back near-identical pins (same image, same link) posted close together, so Pinterest gets one pin per ISO week, on the **Monday run only**. On Wednesday and Friday runs, skip Pinterest even though its channel is connected (Instagram and Threads still get their posts). Before adding a Monday pin, check list_posts for the Pinterest channel: if a pin was already sent or queued in the same ISO week, skip it. Each weekly pin must have a new title and description.
+
 ## Angles (rotate; never use the same angle two runs in a row)
 Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]) mod 6.
 0. **Nature is a fractal**: a vegetable that's cones of cones of cones.
@@ -46,7 +49,7 @@ Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]
 | Instagram | square | hook line, 2-4 sentences, then 6-10 hashtags (#fractal #romanesco #fibonacci #goldenratio #mathart #generativeart #sacredgeometry #naturalpatterns) | say "Link in bio" (links aren't clickable) |
 | Facebook | square | 2-4 sentences, friendly | UTM link in text |
 | LinkedIn | wide | 3-5 short lines, angle toward focus / calm workspace / maths in nature, 2-3 hashtags | UTM link in text |
-| Pinterest | pin | title up to 100 chars; description 2-3 sentences with keywords (fractal art, romanesco, fibonacci spiral, golden angle, screensaver) | UTM link as the pin's destination link, board "Fractalscreen.com" |
+| Pinterest | pin | title up to 100 chars; description 2-3 sentences with keywords (fractal art, romanesco, fibonacci spiral, golden angle, screensaver) | UTM link as the pin's destination link, board "Fractalscreen.com"; Monday runs only, max 1 pin per week |
 
 Every caption should be different wording from earlier posts; one clear call to action ("See it built live", "Try the free fractal screensaver").
 
