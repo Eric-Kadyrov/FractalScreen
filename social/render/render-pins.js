@@ -1,9 +1,10 @@
-// Renders Pinterest pins (1000x1500 JPEG) for the screensaver's fractals.
+// Renders social images for the screensaver's fractals: pin 1000x1500 (Pinterest),
+// square 1080x1080 (Instagram, Threads, Facebook, Bluesky) and wide 1200x675 (X, LinkedIn, Reddit).
 // Uses the exact shader, palettes and logo from the website, so each pin shows
 // what the Web Player / Windows app really draws.
 //
 // Usage (from the repo root):  node social/render/render-pins.js [fractalId ...]
-// Output: social/fractals/<id>/pin.jpg
+// Output: social/fractals/<id>/{pin,square,wide}.jpg
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -36,27 +37,45 @@ const PINS = {
             line: "Six branching trees<br>swaying around a centre." },
 };
 
-function page(id, p) {
+const LAYOUTS = {
+  pin: { w: 1000, h: 1500, art: 1080, css: `
+#fade{background:linear-gradient(#10123399 0,#10123300 190px,#10123300 760px,#101233 1080px)}
+.brand{left:60px;top:60px;font-size:30px}.brand svg{width:56px;height:56px}
+.txt{left:60px;right:60px;bottom:150px}.tag{font-size:28px}h1{font-size:84px;margin:12px 0 20px}
+.line{font-size:34px}.cta{left:60px;bottom:66px;font-size:34px}` },
+  square: { w: 1080, h: 1080, art: 1080, css: `
+#fade{background:linear-gradient(#10123399 0,#10123300 170px,#10123300 520px,#101233f2 900px,#101233 1080px)}
+.brand{left:56px;top:54px;font-size:28px}.brand svg{width:52px;height:52px}
+.txt{left:56px;right:56px;bottom:112px}.tag{font-size:24px}h1{font-size:74px;margin:8px 0 12px}
+.line{font-size:30px}.cta{left:56px;bottom:52px;font-size:28px}` },
+  wide: { w: 1200, h: 675, art: 675, css: `
+#art{left:auto;right:0}
+#fade{background:linear-gradient(90deg,#101233 0,#101233 420px,#10123300 760px)}
+.brand{left:48px;top:44px;font-size:24px}.brand svg{width:44px;height:44px}
+.txt{left:48px;width:520px;bottom:120px}.tag{font-size:20px}h1{font-size:64px;margin:8px 0 12px}
+.line{font-size:25px}.cta{left:48px;bottom:48px;font-size:24px}` },
+};
+
+function page(id, p, L) {
+  const artW = L.w === 1200 ? 900 : L.w, artH = L.art;
   const font = f => "file://" + path.join(__dirname, "fonts", f);
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Syne;font-weight:700;src:url(${font("syne-latin-700-normal.woff2")})}
 @font-face{font-family:Syne;font-weight:800;src:url(${font("syne-latin-800-normal.woff2")})}
 @font-face{font-family:Inst;font-weight:400;src:url(${font("instrument-sans-latin-400-normal.woff2")})}
 @font-face{font-family:Inst;font-weight:600;src:url(${font("instrument-sans-latin-600-normal.woff2")})}
-html,body{margin:0;width:1000px;height:1500px;background:#101233;color:#F1EEFF;font-family:Inst,sans-serif;overflow:hidden}
-#art{position:absolute;left:0;top:0;width:1000px;height:1080px}
-#fade{position:absolute;left:0;top:0;width:1000px;height:1080px;
-  background:linear-gradient(#10123399 0,#10123300 190px,#10123300 760px,#101233 1080px)}
-.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:16px;
-  font-family:Syne;font-weight:800;font-size:30px;letter-spacing:.08em}
-.brand svg{width:56px;height:56px}
-.txt{position:absolute;left:60px;right:60px;bottom:150px}
-.tag{font-weight:600;font-size:28px;letter-spacing:.06em;text-transform:uppercase;color:#FFC27A}
-h1{font-family:Syne;font-weight:800;font-size:84px;line-height:1.02;margin:12px 0 20px}
-.line{font-size:34px;line-height:1.4;color:#C9C4EE}
-.cta{position:absolute;left:60px;bottom:66px;font-weight:600;font-size:34px}
+html,body{margin:0;width:${L.w}px;height:${L.h}px;background:#101233;color:#F1EEFF;font-family:Inst,sans-serif;overflow:hidden}
+#art{position:absolute;left:0;top:0;width:${artW}px;height:${artH}px}
+#fade{position:absolute;left:0;top:0;width:${L.w}px;height:${artH}px}
+.brand{position:absolute;display:flex;align-items:center;gap:16px;font-family:Syne;font-weight:800;letter-spacing:.08em}
+.txt{position:absolute}
+.tag{font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFC27A}
+h1{font-family:Syne;font-weight:800;line-height:1.02}
+.line{line-height:1.4;color:#C9C4EE}
+.cta{position:absolute;font-weight:600}
+${L.css}
 </style></head><body>
-<canvas id="art" width="2000" height="2160"></canvas><div id="fade"></div>
+<canvas id="art" width="${artW*2}" height="${artH*2}"></canvas><div id="fade"></div>
 <div class="brand">${LOGO}<span>FRACTALSCREEN</span></div>
 <div class="txt"><div class="tag">${p.tag}</div><h1>${p.title}</h1><div class="line">${p.line}</div></div>
 <div class="cta">Watch it move at fractalscreen.com</div>
@@ -90,19 +109,22 @@ document.fonts.ready.then(()=>{document.body.dataset.ready=1;});
 (async () => {
   const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(PINS);
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const pg = await browser.newPage({ viewport: { width: 1000, height: 1500 }, deviceScaleFactor: 1 });
-  for (const id of ids) {
-    const p = PINS[id];
-    if (!p) throw new Error("unknown fractal " + id);
-    const tmp = path.join(__dirname, ".pin-" + id + ".html");
-    fs.writeFileSync(tmp, page(id, p));
-    await pg.goto("file://" + tmp);
-    await pg.waitForSelector("body[data-ready]");
-    const out = path.join(ROOT, "social/fractals", id, "pin.jpg");
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    await pg.screenshot({ path: out, type: "jpeg", quality: 90 });
-    fs.unlinkSync(tmp);
-    console.log("wrote", path.relative(ROOT, out));
+  for (const [name, L] of Object.entries(LAYOUTS)) {
+    const pg = await browser.newPage({ viewport: { width: L.w, height: L.h }, deviceScaleFactor: 1 });
+    for (const id of ids) {
+      const p = PINS[id];
+      if (!p) throw new Error("unknown fractal " + id);
+      const tmp = path.join(__dirname, ".render-" + id + ".html");
+      fs.writeFileSync(tmp, page(id, p, L));
+      await pg.goto("file://" + tmp);
+      await pg.waitForSelector("body[data-ready]");
+      const out = path.join(ROOT, "social/fractals", id, name + ".jpg");
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      await pg.screenshot({ path: out, type: "jpeg", quality: 90 });
+      fs.unlinkSync(tmp);
+      console.log("wrote", path.relative(ROOT, out));
+    }
+    await pg.close();
   }
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
