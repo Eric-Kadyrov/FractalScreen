@@ -11,5 +11,8 @@ return [
 
     // Price IDs of the Business plan (Stripe > Product catalog > Business > price ID, starts with price_),
     // so Business customers are recognised. Optional.
-    'business_price_ids' => [],
+    'business_price_ids' => [
+        'price_1UpoB5DmX98B3AVjsXz7osav', // Business monthly, test mode
+        'price_1UpoBBDmX98B3AVjmnr5ZZbI', // Business yearly, test mode
+    ],
 ];

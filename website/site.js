@@ -6,11 +6,12 @@
    ========================================================================== */
 var FS_CONFIG = {
   checkout: {
-    "premium-yearly":  "",   // $34.99 / year
-    "premium-monthly": "",   // $4.99 / month
-    "business":        ""    // $6 / screen / month
+    "premium-yearly":   "https://buy.stripe.com/test_28EaEXaHx0RrdZRfyB6Zy00",   // $34.99 / year
+    "premium-monthly":  "https://buy.stripe.com/test_28E3cvbLB1Vv1d5cmp6Zy01",   // $4.99 / month
+    "business":         "https://buy.stripe.com/test_14A9ATeXNdEdg7Zcmp6Zy02",   // $6 / screen / month
+    "business-yearly":  "https://buy.stripe.com/test_9B63cv8zpeIhdZR7256Zy03"    // $60 / screen / year
   },
-  portal: ""                 // where customers manage or cancel their subscription
+  portal: "https://billing.stripe.com/p/login/test_28EaEXaHx0RrdZRfyB6Zy00"   // where customers manage or cancel their subscription
 };
 /* ========================================================================== */
 (function () {
