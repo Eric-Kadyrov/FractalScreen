@@ -14,5 +14,7 @@ return [
     'business_price_ids' => [
         'price_1UpoB5DmX98B3AVjsXz7osav', // Business monthly, test mode
         'price_1UpoBBDmX98B3AVjmnr5ZZbI', // Business yearly, test mode
+        'price_1UppA9DmX98B3AVj39K0PEus', // Business monthly, LIVE
+        'price_1UppAEDmX98B3AVjvBPtd8bR', // Business yearly, LIVE
     ],
 ];
