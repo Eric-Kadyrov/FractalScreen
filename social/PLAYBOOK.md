@@ -28,14 +28,34 @@ Every post features ONE of the screensaver's fractals, rotating in this order:
 - **Newton bloom** (Premium): the basins of z³ − 1, slowly warping and turning; Newton's method is run from every pixel and each of the three roots gets its own colour.
 - **Fractal tree** (free in the Web Player): six branching trees swaying around a centre; every branch splits in two, ten levels deep.
 - The fractals are drawn live, frame by frame, by the visitor's own browser (graphics card) in the Web Player; they move, they are not videos.
+- Premium and Business can be bought online now (secure Stripe checkout on fractalscreen.com; the license key appears right after payment).
 - FRACTALSCREEN is a fractal screensaver: the Web Player is free forever (3 fractals: Mandelbrot dive, Julia drift, Fractal tree; 2 colour schemes; generated ambient music); the Windows app has a 2-week free trial; Premium adds Burning ship and Newton bloom (5 fractals, 4 colour schemes) for $4.99/month or $34.99/year.
 
 ## Networks in use
 Instagram (square image, Creator account, automatic publishing, metadata.instagram.type "post"), Threads (square image), Pinterest (pin image, board "Fractalscreen.com", boardServiceId 270075377593397832). These fill the Buffer Free plan's 3 channels; LinkedIn is not used. Other rows in the table below are kept for later.
 Every run (Mon, Wed, Fri) adds one post to each of the three channels, Pinterest included. Pinterest is fine at this pace because every pin has a different image and title; never pin the same fractal twice in a row.
 
+## Video days (Wednesdays): fractal Reels
+On **Wednesday** runs, every channel gets a **10-second video** instead of a still image (same fractal rotation as images).
+- Video (1080x1920, 10 s, with the screensaver's own music and FRACTALSCREEN branding), rendered from the Web Player's maths by `social/render/make-videos.py`:
+  `https://raw.githubusercontent.com/Eric-Kadyrov/FractalScreen/main/social/fractals/<id>/reel.mp4`
+- Upload it with upload_asset (url); it may come back "processing": check list_assets until it is "ready" before create_post. Attach it as `{ video: { id } }`.
+- Instagram: `metadata.instagram.type "reel"`, `shouldShareToFeed: true`. Threads: a normal post with the video. Pinterest: a video pin (same title/description/link rules as image pins; if Buffer refuses a video pin, post the pin image instead and say so in the summary).
+- Captions for video: lead with motion ("Watch it move", "10 seconds of ..."); everything else as the angle and network rules say.
+- If a video URL does not load (HTTP 200) or upload fails, fall back to that fractal's still image for that channel.
+
+## Business days (Fridays): screens in public spaces
+On **Friday** runs, use the **Business angle** below for every channel instead of the numbered angle rotation (the fractal and image rotation stay the same). Use these facts only:
+- The Business plan licenses FRACTALSCREEN for screens in public spaces: cafes, lobbies, offices, waiting rooms, shops, coworking spaces; music included.
+- $6 per screen per month, or $60 per screen per year; buy online for 1 to 99 screens (choose the number at checkout); 100+ screens: contact sales. Invoices for your company.
+- Runs as a Windows screensaver/app or in the browser (Web Player) on any screen with a browser; the fractals are drawn live, so they never loop like a video.
+- Link: `https://fractalscreen.com/?utm_source=NETWORK&utm_medium=social&utm_campaign=business#pricing`
+- Ideas (rotate, new wording each week): a calm screen for a waiting room; a cafe TV that is art, not ads; an office lobby that moves; "your idle screens could look like this"; ambient music for focus spaces.
+- Instagram hashtags for Business posts: #cafedesign #interiordesign #officedesign #lobbydesign #digitalsignage #ambientmusic #fractalart #screensaver
+- Pinterest: title like "Fractal art for cafe screens: <fractal name>", description with keywords (cafe screen art, office lobby display, ambient screensaver, fractal art).
+
 ## Angles (rotate; never use the same angle two runs in a row)
-Pick angle number = (ISO week number x 3 + run of the week [Mon 0, Wed 1, Fri 2]) mod 6.
+Mondays and Wednesdays: pick angle number = (ISO week number x 2 + run of the week [Mon 0, Wed 1]) mod 6. Fridays use the Business angle (see Business days).
 0. **Meet the fractal**: what you're looking at, in plain words (a ship on fire, seahorses, a blooming flower, swaying trees).
 1. **The math**: the one-line rule behind it (z → z² + c, absolute values, Newton's method) and why such a simple rule makes endless detail.
 2. **Behind the scenes**: it is drawn live by your own browser, frame by frame; nothing is a video.
