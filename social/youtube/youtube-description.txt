@@ -1,0 +1,28 @@
+TITLE
+1 Hour Fractal Ambient for Focus & Calm | Living Mandelbrot, Julia, Burning Ship, Newton Fractals | FRACTALSCREEN
+
+DESCRIPTION
+One hour of slowly moving fractals with calm ambient music, for focus, study, work or just resting your eyes. Put it on a TV, a second monitor or a lobby screen.
+
+What you're watching (each fractal for 75 seconds, then the next):
+0:00 Mandelbrot dive: an endless zoom into the seahorse valley of the Mandelbrot set
+1:15 Julia drift: a Julia set that morphs as its seed circles
+2:30 Burning ship: the flame-like cousin of the Mandelbrot set
+3:45 Newton bloom: the basins of z³ − 1, slowly warping and turning
+5:00 Fractal tree: six branching trees swaying around a centre
+(the cycle repeats for the full hour)
+
+Every frame is calculated from a simple rule (z → z² + c and friends) and coloured by how fast each point escapes. The music is FRACTALSCREEN's own calm track.
+
+Want this as your screensaver, live and never repeating?
+Free Web Player and Windows screensaver: https://fractalscreen.com/?utm_source=youtube&utm_medium=video&utm_campaign=ambient-1h
+Business screens (cafes, lobbies, offices): https://fractalscreen.com/?utm_source=youtube&utm_medium=video&utm_campaign=ambient-1h#pricing
+
+#fractal #ambient #focusmusic #mandelbrot #relaxing #screensaver #studymusic #fractalart
+
+TAGS
+fractal, fractals, mandelbrot, mandelbrot zoom, julia set, burning ship fractal, newton fractal, fractal tree, ambient music, focus music, study music, relaxing video, screensaver, 1 hour, fractal art, math art, calm, tv art
+
+SETTINGS
+Category: Science & Technology (or Film & Animation). Made for kids: No. Altered or synthetic content: No (computer-generated mathematics, no realistic people or events).
+Chapters appear automatically from the timestamps above.
